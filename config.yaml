@@ -1,0 +1,34 @@
+runtime:
+  device: cuda
+  seed: 42
+  output_dir: work/router
+  smoke_test: false
+data:
+  train_file: work/train.jsonl
+  validation_file: work/validation.jsonl
+  evaluator: scripts/evaluate.py
+model:
+  pretrained_dir: work/base
+training:
+  epochs: 3
+  batch_size: 6
+  learning_rate: 2.0e-05
+  classifier_learning_rate: null
+  weight_decay: 0.01
+  gradient_accumulation_steps: 5
+  precision: bf16
+  scheduler: linear
+  warmup_ratio: 0.06
+  max_grad_norm: 1.0
+  evals_per_epoch: 2
+  early_stopping_patience: 0
+input:
+  max_length: 512
+learning:
+  classifier_dropout: 0.1
+  classifier_head: mlp
+  classifier_hidden_size: 256
+  loss: cross_entropy
+  focal_gamma: 2.0
+  class_weights: null
+  sampler: random
